@@ -64,7 +64,7 @@ Below is the planned architecture at a glance as a stack:
 | **Instruction ROM (`imem`)** | 16 KB (`4,096` × 32-bit words) at `0x0000_0000`–`0x0000_3FFF` (`$readmemh` initialized) |
 | **Data RAM (`dmem`)** | 16 KB (`4,096` × 32-bit words) at `0x0000_0000`–`0x0000_3FFF`, byte-masked writes (`SB`/`SH`/`SW`) |
 | **MMIO Peripherals** | `0x1000_0000` UART TX Console · `0x1000_0004` Integer Debug · `0x1000_0008` System Halt |
-| **Design Methodology** | Structural gate-level datapath (`nand_gate` & `dff` primitives) + combinational control decoder |
+| **Design Methodology** | Structural gate-level datapath (`and_gate`, `or_gate`, `xor_gate`, `not_gate`, `nand_gate`, `nor_gate` & `dff` primitives) + combinational control decoder |
 
 ## Quick Start
 
