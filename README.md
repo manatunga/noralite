@@ -1,6 +1,6 @@
 # NORAlite
 
-> Current Status: Phase 5 - Hardware SoC Layer | Language: Verilog, C/C++ | Licensed Under: MIT License
+> Current Status: Phase 6 - Building NORAlite's custom RV32I Assembler | Language: Verilog, C++20, RV32I Asm | Licensed Under: MIT License
 
 **NORAlite\*** is a 32-bit (RV32I) computer system based on the RISC-V architecture, engineered from scratch in synthesizable Verilog — spanning primitive logic gates up to a custom assembler, operating system, and compiler.
 
@@ -50,6 +50,21 @@ Below is the planned architecture at a glance as a stack:
 +--------------------------------------------------------+
 
 ```
+
+## Hardware Specifications
+
+| Subsystem | Specification |
+| :--- | :--- |
+| **ISA** | RISC-V RV32I (32-bit Base Integer Set — R, I, S, B, U, and J formats) |
+| **Microarchitecture** | Single-cycle Harvard-style core (`CPI = 1.0`) |
+| **Word & Address Width** | 32-bit datapath, 32-bit byte-addressed memory space |
+| **Register File** | 32 × 32-bit registers (`x0`–`x31`, `x0` hardwired to `0`), 2 async read / 1 sync write |
+| **ALU (`alu32`)** | Gate-level ripple-carry adder/subtractor, 5-stage barrel shifter, `SLT`/`SLTU`, bitwise logic |
+| **Execution Units** | Dedicated `branch_unit`, 5-format `imm_gen`, and byte-aligning `lsu` (`wstrb[3:0]`) |
+| **Instruction ROM (`imem`)** | 16 KB (`4,096` × 32-bit words) at `0x0000_0000`–`0x0000_3FFF` (`$readmemh` initialized) |
+| **Data RAM (`dmem`)** | 16 KB (`4,096` × 32-bit words) at `0x0000_0000`–`0x0000_3FFF`, byte-masked writes (`SB`/`SH`/`SW`) |
+| **MMIO Peripherals** | `0x1000_0000` UART TX Console · `0x1000_0004` Integer Debug · `0x1000_0008` System Halt |
+| **Design Methodology** | Structural gate-level datapath (`nand_gate` & `dff` primitives) + combinational control decoder |
 
 ## Quick Start
 
@@ -108,7 +123,27 @@ make test
 - [x] Build the data Random Access Memory (RAM)
 - [x] Create the memory address decoder
 - [x] Add memory-mapped I/O (MMIO)
-- [ ] Assemble the NORAlite SoC
+- [x] Assemble the complete RV32I NORAlite computer system (SoC)
+
+### Phase 6 - RV32I Custom Assembler (`src/assembler/`)
+
+- [ ] Build the lexer and parser for RV32I assembly syntax (registers `x0`–`x31` / ABI names, labels, directives, and comments)
+- [ ] Implement Pass 1: Symbol table resolution for branch/jump labels and `.data` offsets
+- [ ] Implement Pass 2: Instruction encoder for all 37 RV32I instructions (R, I, S, B, U, and J formats) plus pseudo-instructions (`li`, `mv`, `nop`, `j`, `ret`)
+- [ ] Emit Verilog-compatible `$readmemh` `.hex` machine-code binaries and verify with assembly test programs (`programs/`)
+
+### Phase 7 - Minimal Runtime & Operating System (`src/os/`)
+
+- [ ] Write startup boot code (`crt0.s`) to initialize the stack pointer (`sp`) and jump to `main`
+- [ ] Implement core MMIO drivers in RV32I assembly/C (UART string/integer printing and clean system halt)
+- [ ] Build basic memory management (`malloc`/`free` bump or free-list allocator) and string/math utility routines
+
+### Phase 8 - High-Level Compiler & Full-Stack Integration (`src/compiler/`)
+
+- [ ] Design the front-end lexer, parser, and Abstract Syntax Tree (AST) for a minimal systems language / C subset
+- [ ] Implement semantic analysis, symbol scoping, and stack-frame variable allocation
+- [ ] Build the RV32I code generator emitting `.s` assembly directly into the NORAlite assembler
+- [ ] Automate end-to-end compilation and simulation (`source -> .s -> .hex -> noralite_soc`) via the root `Makefile`
 
 ## Repository Structure
 
