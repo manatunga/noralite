@@ -107,7 +107,7 @@ make test
 - [x] Construct the instruction Read-Only Memory (ROM)
 - [x] Build the data Random Access Memory (RAM)
 - [x] Create the memory address decoder
-- [ ] Add memory-mapped I/O (MMIO)
+- [x] Add memory-mapped I/O (MMIO)
 - [ ] Assemble the NORAlite SoC
 
 ## Repository Structure
@@ -134,4 +134,4 @@ noralite/
 
 ## License
 
-(C) 2026 | Licensed under the [MIT License](LICENSE).
+© 2026 | Licensed under the [MIT License](LICENSE).
