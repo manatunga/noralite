@@ -54,7 +54,10 @@ Below is the planned architecture at a glance as a stack:
 ### Elaborated Hardware SoC Schematic
 *Generated directly from NORAlite's structural Verilog RTL via AMD Vivado RTL Elaboration:*
 
-![NORAlite SoC RTL Schematic](assets/soc_schematic.svg)
+<p align="center">
+  <img src="assets/soc_schematic.svg" alt="NORAlite SoC RTL Schematic" width="100%">
+</p>
+
 
 ## Hardware Specifications
 
