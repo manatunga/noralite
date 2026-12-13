@@ -100,24 +100,26 @@ make test
 
 ## Current Status
 
-### Phase 1 - Logic Gates Foundation
+### Section I: The Hardware
+
+#### Phase 1 - Logic Gates Foundation
 
 - [x] Create Verilog modules for primitive logic gates (And, Or, Not, Nand, Nor, Xor, Mux, and DMux)
 - [x] Construct Verilog modules for 32-bit buses (And32, Or32, Not32, Xor32, and Mux32)
 - [x] Build Verilog modules for multi-way variants (Or32Way, Nor32Way, Mux4Way, Mux8Way, Mux4Way32, Mux8Way32, DMux4Way, and DMux8Way)
 
-### Phase 2 - Arithmetic Logic Unit
+#### Phase 2 - Arithmetic Logic Unit
 
 - [x] Build 32-bit arithmetic circuits for ALU32 (HalfAdder, FullAdder, Add32, Inc32, BarrelShift32)
 - [x] Construct the 32-bit Arithmetic Logic Unit (ALU32)
 
-### Phase 3 - Sequential Logic, Registers and Counter
+#### Phase 3 - Sequential Logic, Registers and Counter
 
 - [x] Create the Data Flip-Flop, 1-bit, and 32-bit loadable registers
 - [x] Build the 32 general-purpose 32-bit registers (Register File)
 - [x] Construct the Program Counter (PC)
 
-### Phase 4 - Central Processing Unit
+#### Phase 4 - Central Processing Unit
 
 - [x] Build the Immediate Generator module (Sign Extension Unit)
 - [x] Construct the Branch Comparator Unit module
@@ -125,7 +127,7 @@ make test
 - [x] Implement the Instruction Decoder and Control Unit
 - [x] Assemble NORAlite's RV32I Central Processing Unit (CPU)
 
-### Phase 5 - Hardware SoC Layer
+#### Phase 5 - Hardware SoC Layer
 
 - [x] Construct the instruction Read-Only Memory (ROM)
 - [x] Build the data Random Access Memory (RAM)
@@ -133,25 +135,11 @@ make test
 - [x] Add memory-mapped I/O (MMIO)
 - [x] Assemble the complete RV32I NORAlite computer system (SoC)
 
-### Phase 6 - RV32I Custom Assembler (`src/assembler/`)
+### Section II: The Assembler 
 
-- [ ] Build the lexer and parser for RV32I assembly syntax (registers `x0`–`x31` / ABI names, labels, directives, and comments)
-- [ ] Implement Pass 1: Symbol table resolution for branch/jump labels and `.data` offsets
-- [ ] Implement Pass 2: Instruction encoder for all 37 RV32I instructions (R, I, S, B, U, and J formats) plus pseudo-instructions (`li`, `mv`, `nop`, `j`, `ret`)
-- [ ] Emit Verilog-compatible `$readmemh` `.hex` machine-code binaries and verify with assembly test programs (`programs/`)
+#### Phase 6 - Streaming Lexer and Parser
 
-### Phase 7 - Minimal Runtime & Operating System (`src/os/`)
-
-- [ ] Write startup boot code (`crt0.s`) to initialize the stack pointer (`sp`) and jump to `main`
-- [ ] Implement core MMIO drivers in RV32I assembly/C (UART string/integer printing and clean system halt)
-- [ ] Build basic memory management (`malloc`/`free` bump or free-list allocator) and string/math utility routines
-
-### Phase 8 - High-Level Compiler & Full-Stack Integration (`src/compiler/`)
-
-- [ ] Design the front-end lexer, parser, and Abstract Syntax Tree (AST) for a minimal systems language / C subset
-- [ ] Implement semantic analysis, symbol scoping, and stack-frame variable allocation
-- [ ] Build the RV32I code generator emitting `.s` assembly directly into the NORAlite assembler
-- [ ] Automate end-to-end compilation and simulation (`source -> .s -> .hex -> noralite_soc`) via the root `Makefile`
+- [ ] Set token definitions and data structures for stored token metadata (token.hpp).
 
 ## Repository Structure
 
