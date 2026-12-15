@@ -142,7 +142,8 @@ make test
 - [x] Set token type definitions and data structures for stored token metadata (`frontend/token.hpp`).
 - [x] Set diagnostic classifications, and with data structures for stored diagnostics (`diagnostics/`: `diagnostics.hpp` & `diagnostic.cpp`)
 - [x] Seperate source location storage to seperate header for the use of other files (`diagnostics/source_location.hpp`).
-- [x] Add ISA lookup table for registers (ABI aliases) and relevant helper methods (`isa/`: `registers.hpp` & `registers.cpp`).
+- [x] Add lookup table for registers (ABI aliases) and relevant helper methods (`isa/`: `registers.hpp` & `registers.cpp`).
+- [x] Add ISA lookup table for all 40 core instructions and a dedicated lookup method function (`isa/`: `instructions.hpp`, `instructions.cpp`)
 
 ## Repository Structure
 

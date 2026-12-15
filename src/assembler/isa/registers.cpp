@@ -91,10 +91,10 @@ namespace noralite::assembler
             return x_reg;
         }
 
-        const auto reg_abi = std::ranges::find(RegisterABI, name, &RegisterEntry::first);
-        if (reg_abi != RegisterABI.end())
+        const auto it = std::ranges::find(RegisterABI, name, &RegisterEntry::first);
+        if (it != RegisterABI.end())
         {
-            return reg_abi->second;
+            return it->second;
         }
 
         return std::nullopt;
@@ -102,10 +102,10 @@ namespace noralite::assembler
 
     std::string_view register_to_abi(Register reg) noexcept
     {
-        const auto reg_num = std::ranges::find(RegisterABI, reg, &RegisterEntry::second);
-        if (reg_num != RegisterABI.end())
+        const auto it = std::ranges::find(RegisterABI, reg, &RegisterEntry::second);
+        if (it != RegisterABI.end())
         {
-            return reg_num->first;
+            return it->first;
         }
 
         return "unknown";
