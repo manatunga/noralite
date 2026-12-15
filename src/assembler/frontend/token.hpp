@@ -18,13 +18,16 @@ namespace noralite::assembler
         TokenEOF,         ///< End of input source buffer
         TokenIdent,       ///< Instruction mnemonic, register name, or label
         TokenDir,         ///< Assembler directive (e.g., .text, .data, .word)
-        TokenInt,         ///< Signed or unsigned integer literal (dec, hex, bin)
+        TokenInt,         ///< Unsigned integer literal (dec, hex, bin)
         TokenString,      ///< Double-quoted string literal
         TokenChar,        ///< Single-quoted character literal
         TokenColon,       ///< Label delimiter (':')
         TokenComma,       ///< Operand separator (',')
         TokenLParen,      ///< Opening memory offset parenthesis ('(')
         TokenRParen,      ///< Closing memory offset parenthesis (')')
+        TokenPercent,     ///< Relocation modifier prefix ('%', e.g. %hi, &lo)
+        TokenPlus,        ///< Unary or binary plus operator ('+')
+        TokenMinus,       ///< Unary minus / negative offset operator ('-')
         TokenNewline      ///< Statement terminator ('\n')
     };
 
@@ -72,6 +75,12 @@ namespace noralite::assembler
             return "LEFT PAREN";
         case TokenType::TokenRParen:
             return "RIGHT PAREN";
+        case TokenType::TokenPercent:
+            return "PERCENT";
+        case TokenType::TokenPlus:
+            return "PLUS";
+        case TokenType::TokenMinus:
+            return "MINUS";
         case TokenType::TokenNewline:
             return "NEWLINE";
         default:

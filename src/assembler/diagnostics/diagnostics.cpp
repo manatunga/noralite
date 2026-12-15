@@ -2,9 +2,10 @@
 /// @brief Implementation of DiagnosticEngine error collection and source rendering.
 
 #include <algorithm>
+#include <ostream>
 #include <utility>
 
-#include "diagnostic.hpp"
+#include "diagnostics.hpp"
 
 namespace noralite::assembler
 {
@@ -53,49 +54,50 @@ namespace noralite::assembler
         }
     } // namespace
 
-    void DiagnosticEngine::report(Diagnostic diag)
+    void Diagnostics::report(Diagnostic diagnostic)
     {
-        if (diag.severity == Severity::SeverityError)
+        if (diagnostic.severity == ErrorSeverity::ERROR)
         {
             has_errors_ = true;
         }
-        diagnostics_.push_back(std::move(diag));
+        diagnostics_.push_back(std::move(diagnostic));
     }
 
-    bool DiagnosticEngine::has_errors() const noexcept
+    bool Diagnostics::has_error() const noexcept
     {
         return has_errors_;
     }
 
-    const std::vector<Diagnostic> &DiagnosticEngine::entries() const noexcept
+    const std::vector<Diagnostic> &Diagnostics::entries() const noexcept
     {
         return diagnostics_;
     }
 
-    void DiagnosticEngine::render(
+    void Diagnostics::render(
         std::string_view filename,
         std::string_view source,
         std::ostream &out) const
     {
-        for (const auto &diag : diagnostics_)
+        for (const auto &diagnostic : diagnostics_)
         {
-            out << to_string(diag.severity) << "[" << to_code_id(diag.code) << "]: " << diag.message << "\n";
-            out << "  --> " << filename << ":" << diag.loc.row << ":" << diag.loc.col << "\n";
+            out << severity_to_string(diagnostic.severity) << ": " << diagnostic.message << "\n";
+            out << "  --> " << filename << ":" << diagnostic.location.row << ":" << diagnostic.location.col << "\n";
 
-            const std::string gutter(std::to_string(diag.loc.row).size(), ' ');
-            const std::string_view line = get_line(source, diag.loc.row);
+            const std::string gutter(std::to_string(diagnostic.location.row).size(), ' ');
+            const std::string_view line = get_line(source, diagnostic.location.row);
 
-            const std::size_t pad = (diag.loc.col > 0) ? (diag.loc.col - 1) : 0;
+            const std::size_t raw_pad = (diagnostic.location.col > 0) ? (diagnostic.location.col - 1) : 0;
+            const std::size_t pad = std::min<std::size_t>(raw_pad, line.size());
             const std::string spaces_before_caret(pad, ' ');
-            const std::string carets(std::max<std::uint32_t>(1, diag.span_len), '^');
+            const std::string carets(std::max<std::uint32_t>(1, diagnostic.location.length), '^');
 
             out << gutter << " |\n";
-            out << diag.loc.row << " | " << line << "\n";
+            out << diagnostic.location.row << " | " << line << "\n";
             out << gutter << " | " << spaces_before_caret << carets << "\n";
 
-            if (!diag.hint.empty())
+            if (diagnostic.hint.has_value())
             {
-                out << gutter << " = help: " << diag.hint << "\n";
+                out << gutter << " = help: " << *diagnostic.hint << "\n";
             }
         }
     }

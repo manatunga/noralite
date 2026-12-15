@@ -140,7 +140,8 @@ make test
 #### Phase 6 - Streaming Lexer and Parser
 
 - [x] Set token type definitions and data structures for stored token metadata (token.hpp).
-- [x] Set error code, id and severity definitions, along with data structures for stored diagnostics and the DiagnosticEngine class (diagnostic.hpp & diagnostic.cpp)
+- [x] Set diagnostic classifications, and with data structures for stored diagnostics (diagnostic.hpp & diagnostic.cpp)
+- [x] Seperate source location storage to seperate header for independence.
 
 ## Repository Structure
 
