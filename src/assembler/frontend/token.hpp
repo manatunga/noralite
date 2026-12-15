@@ -1,91 +1,98 @@
 /// @file token.hpp
-/// @brief Lexical token types and source location metadata for the RV32I assembler.
-///
-/// Defines the token categories and lightweight source-location structs shared
-/// across the streaming lexer, parser, encoder, and diagnostic subsystems.
+/// @brief Lexical token types, structures, and formatting helpers for RV32I assembly.
 
 #pragma once
 
 #include <cstdint>
 #include <string_view>
+#include <vector>
+
+#include "../diagnostics/source_location.hpp"
 
 namespace noralite::assembler
 {
-    /// @brief Lexical categories recognized by the RV32I assembly scanner.
+    /// @brief Categories of lexical tokens recognized by the assembler lexer.
     enum class TokenType : std::uint8_t
     {
-        TokenInvalid = 0, ///< Unrecognized character or malformed literal
-        TokenEOF,         ///< End of input source buffer
-        TokenIdent,       ///< Instruction mnemonic, register name, or label
-        TokenDir,         ///< Assembler directive (e.g., .text, .data, .word)
-        TokenInt,         ///< Unsigned integer literal (dec, hex, bin)
-        TokenString,      ///< Double-quoted string literal
-        TokenChar,        ///< Single-quoted character literal
-        TokenColon,       ///< Label delimiter (':')
-        TokenComma,       ///< Operand separator (',')
-        TokenLParen,      ///< Opening memory offset parenthesis ('(')
-        TokenRParen,      ///< Closing memory offset parenthesis (')')
-        TokenPercent,     ///< Relocation modifier prefix ('%', e.g. %hi, &lo)
-        TokenPlus,        ///< Unary or binary plus operator ('+')
-        TokenMinus,       ///< Unary minus / negative offset operator ('-')
-        TokenNewline      ///< Statement terminator ('\n')
+        INVALID = 0, ///< Unrecognized or malformed token.
+        IDENTIFIER,  ///< Word token representing a mnemonic, register, or label.
+        INTEGER,     ///< Numeric literal (decimal, hexadecimal, or binary).
+        PLUS,        ///< '+' operator.
+        MINUS,       ///< '-' operator.
+        LPAREN,      ///< '(' delimiter for memory offset operands.
+        RPAREN,      ///< ')' delimiter for memory offset operands.
+        COMMA,       ///< ',' operand separator.
+        COLON,       ///< ':' label declaration terminator.
+        NEWLINE,     ///< End-of-line delimiter ('\n').
+        END_OF_FILE  ///< End-of-input sentinel token.
     };
 
-    /// @brief 1-based source file coordinates for tokens and diagnostics.
-    struct SourceLoc
-    {
-        std::uint32_t row = 1; ///< 1-based line number
-        std::uint32_t col = 1; ///< 1-based column offset
-    };
-
-    /// @brief Lightweight, zero-copy representation of a scanned lexical unit.
-    struct Token
-    {
-        std::string_view lexeme{};                ///< Slice pointing into the source buffer
-        SourceLoc loc{};                          ///< Starting source location of the token
-        TokenType type = TokenType::TokenInvalid; ///< Lexical category
-    };
-
-    /// @brief Converts a TokenType enumerator into a human-readable label.
-    /// @param type The token category to format.
-    /// @return Static uppercase string view naming the token category.
-    [[nodiscard]] constexpr std::string_view to_string(TokenType type) noexcept
+    /// @brief Converts a TokenType enum into its uppercase symbolic name.
+    /// @param type Token category to convert.
+    /// @return Symbolic name string view (e.g., "IDENTIFIER", "COMMA").
+    [[nodiscard]] constexpr std::string_view type_to_string(TokenType type) noexcept
     {
         switch (type)
         {
-        case TokenType::TokenInvalid:
+        case TokenType::INVALID:
             return "INVALID";
-        case TokenType::TokenEOF:
-            return "EOF";
-        case TokenType::TokenIdent:
+        case TokenType::IDENTIFIER:
             return "IDENTIFIER";
-        case TokenType::TokenDir:
-            return "DIRECTIVE";
-        case TokenType::TokenInt:
+        case TokenType::INTEGER:
             return "INTEGER";
-        case TokenType::TokenString:
-            return "STRING";
-        case TokenType::TokenChar:
-            return "CHAR";
-        case TokenType::TokenColon:
-            return "COLON";
-        case TokenType::TokenComma:
-            return "COMMA";
-        case TokenType::TokenLParen:
-            return "LEFT PAREN";
-        case TokenType::TokenRParen:
-            return "RIGHT PAREN";
-        case TokenType::TokenPercent:
-            return "PERCENT";
-        case TokenType::TokenPlus:
+        case TokenType::PLUS:
             return "PLUS";
-        case TokenType::TokenMinus:
+        case TokenType::MINUS:
             return "MINUS";
-        case TokenType::TokenNewline:
+        case TokenType::LPAREN:
+            return "LPAREN";
+        case TokenType::RPAREN:
+            return "RPAREN";
+        case TokenType::COMMA:
+            return "COMMA";
+        case TokenType::COLON:
+            return "COLON";
+        case TokenType::NEWLINE:
             return "NEWLINE";
+        case TokenType::END_OF_FILE:
+            return "END_OF_FILE";
         default:
             return "UNKNOWN";
         }
     }
 
+    /// @brief Returns the literal punctuation character for punctuation token types.
+    /// @param type Punctuation token category.
+    /// @return Single-character punctuation string view, or "UNKNOWN" if non-punctuation.
+    [[nodiscard]] constexpr std::string_view type_to_punc(TokenType type) noexcept
+    {
+        switch (type)
+        {
+        case TokenType::PLUS:
+            return "+";
+        case TokenType::MINUS:
+            return "-";
+        case TokenType::LPAREN:
+            return "(";
+        case TokenType::RPAREN:
+            return ")";
+        case TokenType::COMMA:
+            return ",";
+        case TokenType::COLON:
+            return ":";
+        default:
+            return "UNKNOWN";
+        }
+    }
+
+    /// @brief Represents a single lexical token sliced from the source text.
+    struct Token
+    {
+        std::string_view lexeme = "";        ///< Zero-copy view of the token text in source.
+        Location location{};                 ///< 1-based source position and span length.
+        TokenType type = TokenType::INVALID; ///< Lexical category of the token.
+    };
+
+    /// @brief Ordered sequence of tokens produced by the lexer.
+    using TokenList = std::vector<Token>;
 } // namespace noralite::assembler
