@@ -27,7 +27,7 @@ Below is the planned architecture at a glance as a stack:
 |                                                        |
 |   [ Custom Language / C ]  --->  [ Custom Assembler ]  |
 |                                          |             |
-|                                  ( RV32I Machine Code) |
+|                                  (RV32I Machine Code)  |
 +------------------------------------------|-------------+
                                            v
 +--------------------------------------------------------+
@@ -135,15 +135,16 @@ make test
 - [x] Add memory-mapped I/O (MMIO)
 - [x] Assemble the complete RV32I NORAlite computer system (SoC)
 
-### Section II: The Assembler 
+### Section II: The Software 
 
-#### Phase 6 - Streaming Lexer and Parser
+#### Phase 6 - RV32I Assembler
 
 - [x] Set diagnostic classifications, and with data structures for stored diagnostics (`diagnostics/`: `diagnostics.hpp` & `diagnostic.cpp`)
 - [x] Seperate source location storage to seperate header for the use of other files (`diagnostics/source_location.hpp`).
 - [x] Add lookup table for registers (ABI aliases) and relevant helper methods (`isa/`: `registers.hpp` & `registers.cpp`).
 - [x] Add ISA lookup table for all 40 core instructions and a dedicated lookup method function (`isa/`: `instructions.hpp`, `instructions.cpp`)
 - [x] Set token type definitions, data structures for stored token metadata, and relevant helper functions (`frontend/token.hpp`).
+- [x] Construct a batch (eager) lexer, along with its data structures and method functions (`frontend/`: `lexer.hpp` & `lexer.cpp`).
 
 ## Repository Structure
 
@@ -162,6 +163,10 @@ noralite/
 │   ├── core/
 │   └── soc/
 ├── src/                  # Software toolchain & OS
+│   ├── assembler/        # Custom RV32I Assembler
+│   ├── compiler/         # Compiler for C subset / custom language
+│   └── os/               # Dedicated OS for NORAlite SoC
+├── tb/                   # Verilog testbenches mirroring rtl/
 ├── programs/             # Assembly tests & software applications
 ├── Makefile              # End-to-end build & simulation pipeline
 └── README.md             # Full-stack architecture & roadmap
