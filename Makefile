@@ -25,3 +25,10 @@ test: $(VVP_FILES)
 
 clean:
 	rm -rf $(BUILD_DIR)
+
+asm:
+	cmake -B build/asm -S .
+	cmake --build build/asm
+
+test-asm: asm
+	ctest --test-dir build/asm --output-on-failure

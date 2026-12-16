@@ -4,6 +4,7 @@
 #pragma once
 
 #include <cstdint>
+#include <format>
 #include <iostream>
 #include <optional>
 #include <string>
@@ -57,6 +58,36 @@ namespace noralite::assembler
         CODEGEN_MISALIGNED_TARGET      ///< Branch or jump target is not 2-byte aligned.
     };
 
+    /// @brief Converts an ErrorCode enum into its uppercase identifier string.
+    /// @param code The diagnostic error code to convert.
+    /// @return Human-readable string view of the enum name (or "UNKNOWN_ERROR").
+    [[nodiscard]] constexpr std::string_view code_to_string(ErrorCode code) noexcept
+    {
+        switch (code)
+        {
+        case ErrorCode::LEX_INVALID_CHAR:
+            return "LEX_INVALID_CHAR";
+        case ErrorCode::LEX_INVALID_NUMBER:
+            return "LEX_INVALID_NUMBER";
+        case ErrorCode::PARSE_UNEXPECTED_TOKEN:
+            return "PARSE_UNEXPECTED_TOKEN";
+        case ErrorCode::PARSE_UNKNOWN_MNEMONIC:
+            return "PARSE_UNKNOWN_MNEMONIC";
+        case ErrorCode::PARSE_INVALID_OPERAND:
+            return "PARSE_INVALID_OPERAND";
+        case ErrorCode::SYM_DUPLICATE_LABEL:
+            return "SYM_DUPLICATE_LABEL";
+        case ErrorCode::SYM_UNDEFINED_LABEL:
+            return "SYM_UNDEFINED_LABEL";
+        case ErrorCode::CODEGEN_IMM_OUT_OF_RANGE:
+            return "CODEGEN_IMM_OUT_OF_RANGE";
+        case ErrorCode::CODEGEN_MISALIGNED_TARGET:
+            return "CODEGEN_MISALIGNED_TARGET";
+        default:
+            return "UNKNOWN_ERROR";
+        }
+    }
+
     /// @brief Represents a single diagnostic message tied to a source location.
     struct Diagnostic
     {
@@ -98,3 +129,25 @@ namespace noralite::assembler
     };
 
 } // namespace noralite::assembler
+
+namespace std
+{
+    template <>
+
+    /// @brief Specialization of std::formatter for noralite::assembler::ErrorCode.
+    struct formatter<noralite::assembler::ErrorCode> : formatter<std::string_view>
+    {
+        template <typename FormatContext>
+
+        /// @brief Formats an ErrorCode value as its string representation.
+        /// @tparam FormatContext Output formatting context type.
+        /// @param code The error code to format.
+        /// @param ctx The formatting context receiving the output.
+        /// @return Iterator pointing past the formatted output.
+        auto format(noralite::assembler::ErrorCode code, FormatContext &ctx) const
+        {
+            std::string_view code_str = noralite::assembler::code_to_string(code);
+            return formatter<std::string_view>::format(code_str, ctx);
+        }
+    };
+} // namespace std

@@ -1,6 +1,6 @@
 # NORAlite
 
-> Current Status: Phase 6 - Building NORAlite's custom RV32I Assembler | Language: Verilog, C++20, RV32I Asm | Licensed Under: MIT License
+> Current Status: Phase 6 Complete — Custom RV32I Assembler Built & Tested | Language: Verilog, C++20, RV32I Asm | Licensed Under: MIT License
 
 **NORAlite\*** is a 32-bit (RV32I) computer system based on the RISC-V architecture, engineered from scratch in synthesizable Verilog — spanning primitive logic gates up to a custom assembler, operating system, and compiler.
 
@@ -80,13 +80,15 @@ Below is the planned architecture at a glance as a stack:
 
 - **Icarus Verilog** (`iverilog` and `vvp`)
 - **GNU Make** (`make`)
+- **CMake `3.20+`** (`cmake`)
+- A **C++20** compiler (`g++` or `clang++`)
 
 ### Build & Run Simulations
 
 ```bash
 # Clone the repository
-git clone https://github.com/manatunga/noralite
-cd noralite
+git clone https://github.com/manatunga/riscv-stack
+cd riscv-stack
 
 # Compile all RTL modules and testbenches
 make
@@ -96,6 +98,13 @@ vvp build/tb_cpu32.vvp
 
 # Or run every unit and integration testbench in build/
 make test
+
+# Build and test the C++20 assembler
+make asm
+make test-asm
+
+# Assemble a program into Verilog hex
+./build/asm/nora-asm programs/sample.s -o build/sample.hex
 ```
 
 ## Current Status
@@ -139,7 +148,7 @@ make test
 
 #### Phase 6 - RV32I Assembler
 
-- [x] Set diagnostic classifications and data structures for stored diagnostics (`diagnostics/`: `diagnostics.hpp` & `diagnostic.cpp`).
+- [x] Set diagnostic classifications and data structures for stored diagnostics (`diagnostics/`: `diagnostics.hpp` & `diagnostics.cpp`).
 - [x] Separate source location tracking into its own header for cross-module reuse (`diagnostics/source_location.hpp`).
 - [x] Add register lookup table (hardware names and ABI aliases) with parsing helpers (`isa/`: `registers.hpp` & `registers.cpp`).
 - [x] Add static ISA specification table for all 40 core RV32I instructions and lookup function (`isa/`: `instructions.hpp` & `instructions.cpp`).
@@ -148,13 +157,14 @@ make test
 - [x] Implement a line-oriented LL(2) recursive-descent parser with panic-mode error recovery (`frontend/`: `parser.hpp` & `parser.cpp`).
 - [x] Build Pass 1 symbol table resolver to map label definitions to byte addresses (`backend/`: `symbol_table.hpp` & `symbol_table.cpp`).
 - [x] Implement Pass 2 RV32I instruction encoder and bit-packer (`backend/`: `codegen.hpp` & `codegen.cpp`).
-- [x] Add file reader, Verilog $readmemh hex emitter, and CLI pipeline driver (`io/` & `main.cpp`).
-- [ ] Add unit and golden end-to-end tests verifying all 40 RV32I encodings and error diagnostics.
+- [x] Add file reader, Verilog $readmemh hex emitter, and CLI pipeline driver (`io/file_io.hpp`, `io/file_io.cpp` & `main.cpp`).
+- [x] Add unit and golden end-to-end tests verifying all 40 RV32I encodings and error diagnostics (`tests/assembler/`).
+- [ ] Run SoC Assembler smoke tests and add sample RV32I assembly files for testing and verification (`programs/asm/`).
 
 ## Repository Structure
 
 ```
-noralite/
+riscv-stack(noralite)/
 ├── rtl/                  # Synthesizable Verilog hardware
 │   ├── gates/            # Primitive & multi-bit logic gates
 │   ├── alu/              # Adders, barrel shifter, and 32-bit ALU
@@ -168,12 +178,16 @@ noralite/
 │   ├── core/
 │   └── soc/
 ├── src/                  # Software toolchain & OS
-│   ├── assembler/        # Custom RV32I Assembler
+│   ├── assembler/        # Custom RV32I Assembler (diagnostics, isa, frontend, backend, io)
 │   ├── compiler/         # Compiler for C subset / custom language
 │   └── os/               # Dedicated OS for NORAlite SoC
-├── programs/             # Assembly tests & software applications
-├── Makefile              # End-to-end build & simulation pipeline
+├── tests/                # C++ toolchain test suites
+│   └── assembler/        # Unit & golden encoding tests (test_isa, test_frontend, test_end_to_end)
+├── programs/             # RV32I assembly programs & SoC integration firmware
+├── CMakeLists.txt        # C++20 toolchain & CTest build configuration
+├── Makefile              # Hardware RTL build & simulation pipeline
 └── README.md             # Full-stack architecture & roadmap
+
 ```
 
 ## License
