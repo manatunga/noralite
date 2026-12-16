@@ -147,7 +147,7 @@ make test
 - [x] Construct a batch (eager), zero-copy lexer with radix literal scanning and error reporting (`frontend/`: `lexer.hpp` & `lexer.cpp`).
 - [x] Implement a line-oriented LL(2) recursive-descent parser with panic-mode error recovery (`frontend/`: `parser.hpp` & `parser.cpp`).
 - [x] Build Pass 1 symbol table resolver to map label definitions to byte addresses (`backend/`: `symbol_table.hpp` & `symbol_table.cpp`).
-- [ ] Implement Pass 2 RV32I instruction encoder and bit-packer (`backend/`: `codegen.hpp` & `codegen.cpp`).
+- [x] Implement Pass 2 RV32I instruction encoder and bit-packer (`backend/`: `codegen.hpp` & `codegen.cpp`).
 - [ ] Add file reader, Verilog $readmemh hex emitter, and CLI pipeline driver (`io/` & `main.cpp`).
 
 ## Repository Structure
