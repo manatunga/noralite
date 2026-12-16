@@ -139,12 +139,18 @@ make test
 
 #### Phase 6 - RV32I Assembler
 
-- [x] Set diagnostic classifications, and with data structures for stored diagnostics (`diagnostics/`: `diagnostics.hpp` & `diagnostic.cpp`)
-- [x] Seperate source location storage to seperate header for the use of other files (`diagnostics/source_location.hpp`).
-- [x] Add lookup table for registers (ABI aliases) and relevant helper methods (`isa/`: `registers.hpp` & `registers.cpp`).
-- [x] Add ISA lookup table for all 40 core instructions and a dedicated lookup method function (`isa/`: `instructions.hpp`, `instructions.cpp`)
-- [x] Set token type definitions, data structures for stored token metadata, and relevant helper functions (`frontend/token.hpp`).
-- [x] Construct a batch (eager) lexer, along with its data structures and method functions (`frontend/`: `lexer.hpp` & `lexer.cpp`).
+Phase 6 - RV32I Assembler
+
+- [x] Set diagnostic classifications and data structures for stored diagnostics (`diagnostics/`: `diagnostics.hpp` & `diagnostic.cpp`).
+- [x] Separate source location tracking into its own header for cross-module reuse (`diagnostics/source_location.hpp`).
+- [x] Add register lookup table (hardware names and ABI aliases) with parsing helpers (`isa/`: `registers.hpp` & `registers.cpp`).
+- [x] Add static ISA specification table for all 40 core RV32I instructions and lookup function (`isa/`: `instructions.hpp` & `instructions.cpp`).
+- [x] Define lexical token types, zero-copy token metadata structures, and formatting helpers (`frontend/token.hpp`).
+- [x] Construct a batch (eager), zero-copy lexer with radix literal scanning and error reporting (`frontend/`: `lexer.hpp` & `lexer.cpp`).
+- [x] Implement a line-oriented LL(2) recursive-descent parser with panic-mode error recovery (`frontend/`: `parser.hpp` & `parser.cpp`).
+- [ ] Build Pass 1 symbol table resolver to map label definitions to byte addresses (`backend/`: `symbol_table.hpp` & `symbol_table.cpp`).
+- [ ] Implement Pass 2 RV32I instruction encoder and bit-packer (`backend/`: `codegen.hpp` & `codegen.cpp`).
+- [ ] Add file reader, Verilog $readmemh hex emitter, and CLI pipeline driver (`io/` & `main.cpp`).
 
 ## Repository Structure
 
@@ -166,7 +172,6 @@ noralite/
 │   ├── assembler/        # Custom RV32I Assembler
 │   ├── compiler/         # Compiler for C subset / custom language
 │   └── os/               # Dedicated OS for NORAlite SoC
-├── tb/                   # Verilog testbenches mirroring rtl/
 ├── programs/             # Assembly tests & software applications
 ├── Makefile              # End-to-end build & simulation pipeline
 └── README.md             # Full-stack architecture & roadmap
