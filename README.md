@@ -148,7 +148,8 @@ make test
 - [x] Implement a line-oriented LL(2) recursive-descent parser with panic-mode error recovery (`frontend/`: `parser.hpp` & `parser.cpp`).
 - [x] Build Pass 1 symbol table resolver to map label definitions to byte addresses (`backend/`: `symbol_table.hpp` & `symbol_table.cpp`).
 - [x] Implement Pass 2 RV32I instruction encoder and bit-packer (`backend/`: `codegen.hpp` & `codegen.cpp`).
-- [ ] Add file reader, Verilog $readmemh hex emitter, and CLI pipeline driver (`io/` & `main.cpp`).
+- [x] Add file reader, Verilog $readmemh hex emitter, and CLI pipeline driver (`io/` & `main.cpp`).
+- [ ] Add unit and golden end-to-end tests verifying all 40 RV32I encodings and error diagnostics.
 
 ## Repository Structure
 
