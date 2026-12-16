@@ -139,8 +139,6 @@ make test
 
 #### Phase 6 - RV32I Assembler
 
-Phase 6 - RV32I Assembler
-
 - [x] Set diagnostic classifications and data structures for stored diagnostics (`diagnostics/`: `diagnostics.hpp` & `diagnostic.cpp`).
 - [x] Separate source location tracking into its own header for cross-module reuse (`diagnostics/source_location.hpp`).
 - [x] Add register lookup table (hardware names and ABI aliases) with parsing helpers (`isa/`: `registers.hpp` & `registers.cpp`).
@@ -148,7 +146,7 @@ Phase 6 - RV32I Assembler
 - [x] Define lexical token types, zero-copy token metadata structures, and formatting helpers (`frontend/token.hpp`).
 - [x] Construct a batch (eager), zero-copy lexer with radix literal scanning and error reporting (`frontend/`: `lexer.hpp` & `lexer.cpp`).
 - [x] Implement a line-oriented LL(2) recursive-descent parser with panic-mode error recovery (`frontend/`: `parser.hpp` & `parser.cpp`).
-- [ ] Build Pass 1 symbol table resolver to map label definitions to byte addresses (`backend/`: `symbol_table.hpp` & `symbol_table.cpp`).
+- [x] Build Pass 1 symbol table resolver to map label definitions to byte addresses (`backend/`: `symbol_table.hpp` & `symbol_table.cpp`).
 - [ ] Implement Pass 2 RV32I instruction encoder and bit-packer (`backend/`: `codegen.hpp` & `codegen.cpp`).
 - [ ] Add file reader, Verilog $readmemh hex emitter, and CLI pipeline driver (`io/` & `main.cpp`).
 
