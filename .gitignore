@@ -9,6 +9,9 @@ a.out
 *.lxt
 *.lxt2
 
+# Third party tests
+third_party/
+
 # Build artifacts
 build/
 

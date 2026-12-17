@@ -1,6 +1,6 @@
 # NORAlite
 
-> Current Status: Phase 6 Complete — Custom RV32I Assembler Built & Tested | Language: Verilog, C++20, RV32I Asm | Licensed Under: MIT License
+> Current Status: Phase 6 Complete — Custom RV32I Assembler Built & Verified (38/38 Official `riscv-tests` Passing) | Language: Verilog, C++20, RV32I Asm | Licensed Under: MIT License
 
 **NORAlite\*** is a 32-bit (RV32I) computer system based on the RISC-V architecture, engineered from scratch in synthesizable Verilog — spanning primitive logic gates up to a custom assembler, operating system, and compiler.
 
@@ -73,6 +73,8 @@ Below is the planned architecture at a glance as a stack:
 | **Data RAM (`dmem`)** | 16 KB (`4,096` × 32-bit words) at `0x0000_0000`–`0x0000_3FFF`, byte-masked writes (`SB`/`SH`/`SW`) |
 | **MMIO Peripherals** | `0x1000_0000` UART TX Console · `0x1000_0004` Integer Debug · `0x1000_0008` System Halt |
 | **Design Methodology** | Structural gate-level datapath (`and_gate`, `or_gate`, `xor_gate`, `not_gate`, `nand_gate`, `nor_gate` & `dff` primitives) + combinational control decoder |
+| **Compliance** | Verified against official [`riscv-tests`](https://github.com/riscv-software-src/riscv-tests) (`38/38` `rv32ui` base integer tests passing end-to-end) |
+
 
 ## Quick Start
 
@@ -82,6 +84,7 @@ Below is the planned architecture at a glance as a stack:
 - **GNU Make** (`make`)
 - **CMake `3.20+`** (`cmake`)
 - A **C++20** compiler (`g++` or `clang++`)
+- **RISC-V GNU Toolchain** (`riscv64-unknown-elf-gcc`), optional - required only for `make test-riscv`
 
 ### Build & Run Simulations
 
@@ -103,8 +106,11 @@ make test
 make asm
 make test-asm
 
+# Run official RISC-V RV32I compliance suite (38/38 rv32ui tests)
+make test-riscv
+
 # Assemble a program into Verilog hex
-./build/asm/nora-asm programs/sample.s -o build/sample.hex
+./build/asm/noralite-asm programs/sample.s -o build/sample.hex
 ```
 
 ## Current Status
@@ -159,7 +165,7 @@ make test-asm
 - [x] Implement Pass 2 RV32I instruction encoder and bit-packer (`backend/`: `codegen.hpp` & `codegen.cpp`).
 - [x] Add file reader, Verilog $readmemh hex emitter, and CLI pipeline driver (`io/file_io.hpp`, `io/file_io.cpp` & `main.cpp`).
 - [x] Add unit and golden end-to-end tests verifying all 40 RV32I encodings and error diagnostics (`tests/assembler/`).
-- [ ] Run SoC Assembler smoke tests and add sample RV32I assembly files for testing and verification (`programs/asm/`).
+- [x] Verify end-to-end SoC + assembler integration against the official RISC-V `rv32ui` compliance suite (`38/38` passing via `scripts/run_riscv_tests.py`).
 
 ## Repository Structure
 
@@ -184,6 +190,8 @@ riscv-stack(noralite)/
 ├── tests/                # C++ toolchain test suites
 │   └── assembler/        # Unit & golden encoding tests (test_isa, test_frontend, test_end_to_end)
 ├── programs/             # RV32I assembly programs & SoC integration firmware
+├── custom_env/           # Minimal bare-metal riscv-tests environment header
+├── scripts/              # Automated RV32I compliance & verification runner
 ├── CMakeLists.txt        # C++20 toolchain & CTest build configuration
 ├── Makefile              # Hardware RTL build & simulation pipeline
 └── README.md             # Full-stack architecture & roadmap

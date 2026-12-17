@@ -6,6 +6,7 @@ module tb_noralite_soc;
 
     integer cycles;
     reg [1023:0] hex_file;
+    reg [1023:0] dmem_file;
 
     noralite_soc uut (
         .clk(clk),
@@ -25,6 +26,11 @@ module tb_noralite_soc;
         $display("Loading instruction ROM from: %0s", hex_file);
         $readmemh(hex_file, uut.noralite_imem.mem);
 
+        if ($value$plusargs("DMEM=%s", dmem_file)) begin
+            $readmemh(dmem_file, uut.noralite_dmem.mem);
+        end
+
+
         // Sanity check that the file loaded and first instruction isn't X
         if (uut.noralite_imem.mem[0] === 32'hxxxx_xxxx) begin
             $display("FAIL [noralite_soc]: Failed to load %0s (mem[0] is X)", hex_file);
@@ -39,7 +45,7 @@ module tb_noralite_soc;
 
         // Clock the SoC until halt goes high (timeout after 1000 cycles)
         cycles = 0;
-        while (!halt && cycles < 1000) begin
+        while (!halt && cycles < 5000) begin
             @(posedge clk);
             #1;
             cycles = cycles + 1;
@@ -53,6 +59,13 @@ module tb_noralite_soc;
         if ($test$plusargs("CHECK_SMOKE")) begin
             if (uut.noralite_dmem.mem[0] !== 32'd15) begin
                 $display("FAIL [noralite_soc]: Expected RAM[0]=15, got %0d", uut.noralite_dmem.mem[0]);
+                $finish(1);
+            end
+        end
+
+        if ($test$plusargs("CHECK_RISCV")) begin
+            if (uut.noralite_cpu.cpu_regfile.reg_out[3] !== 32'd1) begin
+                $display("FAIL [riscv-test]: Failed at test case #%0d", uut.noralite_cpu.cpu_regfile.reg_out[3]);
                 $finish(1);
             end
         end

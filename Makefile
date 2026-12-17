@@ -32,3 +32,6 @@ asm:
 
 test-asm: asm
 	ctest --test-dir build/asm --output-on-failure
+
+test-riscv: all asm
+	python3 scripts/run_riscv_tests.py
