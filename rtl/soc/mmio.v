@@ -27,7 +27,7 @@ module mmio(
         end
     end
 
-    `ifdef SYNTHESIS
+    `ifndef SYNTHESIS
         always @(posedge clk) begin
             if (!rst && we) begin
                 case (addr[7:0])

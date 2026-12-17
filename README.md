@@ -1,6 +1,9 @@
 # NORAlite
 
-> Current Status: Phase 6 Complete — Custom RV32I Assembler Built & Verified (38/38 Official `riscv-tests` Passing) | Language: Verilog, C++20, RV32I Asm | Licensed Under: MIT License
+> Current Status: Phase 6 Complete — Custom RV32I Assembler Built & Verified (38/38 Official `riscv-tests` Passing)
+
+<img src="https://img.shields.io/badge/language-Verilog%20%7C%20C++20%20%7C%20RISC--V%20Assembly-blue?style=for-the-badge">
+<img src="https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge">
 
 **NORAlite\*** is a 32-bit (RV32I) computer system based on the RISC-V architecture, engineered from scratch in synthesizable Verilog — spanning primitive logic gates up to a custom assembler, operating system, and compiler.
 
@@ -111,6 +114,9 @@ make test-riscv
 
 # Assemble a program into Verilog hex
 ./build/asm/noralite-asm programs/sample.s -o build/sample.hex
+
+# Assemble and run a sample (programs/asm/sample.s) in one go
+make run-<sample> # filename without the '.s' extension
 ```
 
 ## Current Status
@@ -119,22 +125,40 @@ make test-riscv
 
 #### Phase 1 - Logic Gates Foundation
 
+<details>
+<summary> Click to expand checklist </summary>
+
 - [x] Create Verilog modules for primitive logic gates (And, Or, Not, Nand, Nor, Xor, Mux, and DMux)
 - [x] Construct Verilog modules for 32-bit buses (And32, Or32, Not32, Xor32, and Mux32)
 - [x] Build Verilog modules for multi-way variants (Or32Way, Nor32Way, Mux4Way, Mux8Way, Mux4Way32, Mux8Way32, DMux4Way, and DMux8Way)
 
+</details>
+
 #### Phase 2 - Arithmetic Logic Unit
+
+<details>
+<summary> Click to expand checklist </summary>
 
 - [x] Build 32-bit arithmetic circuits for ALU32 (HalfAdder, FullAdder, Add32, Inc32, BarrelShift32)
 - [x] Construct the 32-bit Arithmetic Logic Unit (ALU32)
 
+</details>
+
 #### Phase 3 - Sequential Logic, Registers and Counter
+
+<details>
+<summary> Click to expand checklist </summary>
 
 - [x] Create the Data Flip-Flop, 1-bit, and 32-bit loadable registers
 - [x] Build the 32 general-purpose 32-bit registers (Register File)
 - [x] Construct the Program Counter (PC)
 
+</details>
+
 #### Phase 4 - Central Processing Unit
+
+<details>
+<summary> Click to expand checklist </summary>
 
 - [x] Build the Immediate Generator module (Sign Extension Unit)
 - [x] Construct the Branch Comparator Unit module
@@ -142,7 +166,12 @@ make test-riscv
 - [x] Implement the Instruction Decoder and Control Unit
 - [x] Assemble NORAlite's RV32I Central Processing Unit (CPU)
 
+</details>
+
 #### Phase 5 - Hardware SoC Layer
+
+<details>
+<summary> Click to expand checklist </summary>
 
 - [x] Construct the instruction Read-Only Memory (ROM)
 - [x] Build the data Random Access Memory (RAM)
@@ -150,9 +179,14 @@ make test-riscv
 - [x] Add memory-mapped I/O (MMIO)
 - [x] Assemble the complete RV32I NORAlite computer system (SoC)
 
+</details>
+
 ### Section II: The Software 
 
 #### Phase 6 - RV32I Assembler
+
+<details>
+<summary> Click to expand checklist </summary>
 
 - [x] Set diagnostic classifications and data structures for stored diagnostics (`diagnostics/`: `diagnostics.hpp` & `diagnostics.cpp`).
 - [x] Separate source location tracking into its own header for cross-module reuse (`diagnostics/source_location.hpp`).
@@ -166,6 +200,8 @@ make test-riscv
 - [x] Add file reader, Verilog $readmemh hex emitter, and CLI pipeline driver (`io/file_io.hpp`, `io/file_io.cpp` & `main.cpp`).
 - [x] Add unit and golden end-to-end tests verifying all 40 RV32I encodings and error diagnostics (`tests/assembler/`).
 - [x] Verify end-to-end SoC + assembler integration against the official RISC-V `rv32ui` compliance suite (`38/38` passing via `scripts/run_riscv_tests.py`).
+
+</details>
 
 ## Repository Structure
 
