@@ -2,8 +2,7 @@
 
 > Current Status: Phase 6 Complete — Custom RV32I Assembler Built & Verified (38/38 Official `riscv-tests` Passing)
 
-<img src="https://img.shields.io/badge/language-Verilog%20%7C%20C++20%20%7C%20RISC--V%20Assembly-blue?style=for-the-badge">
-<img src="https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge">
+<img src="https://img.shields.io/badge/language-Verilog%20%7C%20C++20%20%7C%20RISC--V%20Assembly-blue?style=for-the-badge">&nbsp;&nbsp; <img src="https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge">
 
 **NORAlite\*** is a 32-bit (RV32I) computer system based on the RISC-V architecture, engineered from scratch in synthesizable Verilog — spanning primitive logic gates up to a custom assembler, operating system, and compiler.
 
@@ -54,11 +53,19 @@ Below is the planned architecture at a glance as a stack:
 
 ```
 
-### Elaborated Hardware SoC Schematic
+### Elaborated Hardware SoC & CPU Schematic
 *Generated directly from NORAlite's structural Verilog RTL via AMD Vivado RTL Elaboration:*
+
+**SoC:**
 
 <p align="center">
   <img src="assets/soc_schematic.svg" alt="NORAlite SoC RTL Schematic" width="100%">
+</p>
+
+**CPU:**
+
+<p align="center">
+  <img src="assets/cpu_schematic.svg" alt="NORAlite SoC RTL Schematic" width="100%">
 </p>
 
 
@@ -200,6 +207,7 @@ make run-<sample> # filename without the '.s' extension
 - [x] Add file reader, Verilog $readmemh hex emitter, and CLI pipeline driver (`io/file_io.hpp`, `io/file_io.cpp` & `main.cpp`).
 - [x] Add unit and golden end-to-end tests verifying all 40 RV32I encodings and error diagnostics (`tests/assembler/`).
 - [x] Verify end-to-end SoC + assembler integration against the official RISC-V `rv32ui` compliance suite (`38/38` passing via `scripts/run_riscv_tests.py`).
+- [x] Add sample RV32I assembly programs executable to test SoC and Assembler toolchain (`programs/asm/`).
 
 </details>
 
@@ -213,18 +221,22 @@ riscv-stack(noralite)/
 │   ├── memory/           # DFF, registers, register file, and Program Counter
 │   ├── core/             # CPU datapath, decoder, LSU, and branch unit
 │   └── soc/              # ROM, RAM, address decoder, MMIO, and top-level SoC
+│
 ├── tb/                   # Verilog testbenches mirroring rtl/
 │   ├── gates/
 │   ├── alu/
 │   ├── memory/
 │   ├── core/
 │   └── soc/
+│
 ├── src/                  # Software toolchain & OS
 │   ├── assembler/        # Custom RV32I Assembler (diagnostics, isa, frontend, backend, io)
 │   ├── compiler/         # Compiler for C subset / custom language
 │   └── os/               # Dedicated OS for NORAlite SoC
+│
 ├── tests/                # C++ toolchain test suites
 │   └── assembler/        # Unit & golden encoding tests (test_isa, test_frontend, test_end_to_end)
+│
 ├── programs/             # RV32I assembly programs & SoC integration firmware
 ├── custom_env/           # Minimal bare-metal riscv-tests environment header
 ├── scripts/              # Automated RV32I compliance & verification runner
